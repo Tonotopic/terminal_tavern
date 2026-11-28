@@ -8,7 +8,8 @@ from unidecode import unidecode
 
 import recipe
 from bar_pkg import bar_menu, stock, occupancy, stats
-from bar_pkg.stats import BarStats, Season
+from bar_pkg.stats import BarStats
+from calendar import Season
 from data import ingredients, menu_items
 from display.rich_console import console
 from interface import commands

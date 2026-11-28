@@ -6,6 +6,8 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+import calendar
+from calendar import SEASONAL_TASTES
 from customer_behavior import CustomerBehavior
 from data import flavors, ingredients, menu_items
 from data.ingredients import list_ingredients, get_ingredient
@@ -163,7 +165,7 @@ class Customer:
         panel = Panel(renderable=table)
         return panel
 
-    def score_flavors(self, game_time, drink: menu_items.MenuItem, drinking=False):
+    def score_flavors(self, drink: menu_items.MenuItem, game_time, season, day, drinking=False):
         # TODO: Score with the ingredients they chose
         logger.log(f"[dimmed]{self.name} scoring {drink.format_name()}:")
         points = Decimal(0)
@@ -176,6 +178,7 @@ class Customer:
             points += 50
             logger.log("    [dimmed]50 points from preferred drink type")
 
+        # Customer's favorite tastes
         for taste in self.fav_tastes:
             if drink.has_flavor_in_top_n(taste, 5):
                 taste_points = drink.taste_profile[taste] * 5
@@ -197,6 +200,7 @@ class Customer:
                                                        f"I like a good {taste} drink."]))
                     self.reveal_fav(taste)
 
+        # Customer's favorite ingredients (cocktails only)
         if isinstance(drink, Recipe):
             for ingredient in drink.r_ingredients:
                 if isinstance(ingredient, self.fav_spirit):
@@ -232,6 +236,9 @@ class Customer:
                                                     f"Aw, {ingredient.name}! I love {ingredient.name}.",
                                                     f"{ingredient.name.capitalize()} cocktail? My lucky day!"]))
 
+        # Calendar influences
+        points += calendar.seasonal_taste_bonus(drink=drink, season=season, day=day)
+
         logger.log(f"[dimmed]{points} points total")
         return points
 
@@ -240,7 +247,8 @@ class Customer:
         def favorite_of_list(list):
             scores = {}
             for menu_item in list:
-                scores[menu_item] = self.score_flavors(game_time, menu_item)
+                scores[menu_item] = self.score_flavors(drink=menu_item, game_time=game_time, season=bar.bar_stats.season,
+                                                       day = bar.bar_stats.day_of_season)
             return utils.roll_probabilities(scores)
 
         def no_drinks():
@@ -336,7 +344,8 @@ class Customer:
                                         f"[money](+${"{:.2f}".format(order.current_price())})[/money]")
             self.order_history.append(order)
             self.today_order_history.append(order)
-            self.score_flavors(game_time, order, drinking=True)
+            self.score_flavors(drink=order, drinking=True, game_time=game_time, season=bar.bar_stats.season,
+                               day=bar.bar_stats.day_of_season)
         else: # Drink has run out
             # Try to order again with this drink excluded
             bar.occupancy.print_msg(game_time=game_time, msg=f"{self.format_name()} tried to order "

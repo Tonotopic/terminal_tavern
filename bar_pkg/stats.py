@@ -1,7 +1,7 @@
-from enum import Enum
 from math import sqrt, log
 from statistics import median
 
+from calendar import Season
 from customer_behavior import _sigmoid
 from data.ingredients import Lager, IPA, Stout, SourAle, WheatBeer, Shandy, DoubleIPA, FruitTart, SparklingWine, Rose, \
     RedWine, WhiteWine, Brandy, Beer, Wine, avg_base_menu_price
@@ -10,12 +10,6 @@ from recipe import Recipe
 
 
 # TODO: Stock amts can be negative
-
-class Season(Enum):
-    SPRING = 1
-    SUMMER = 2
-    FALL = 3
-    WINTER = 4
 
 class BarStats:
     def __init__(self, bar, bar_name, balance):
