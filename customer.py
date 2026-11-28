@@ -204,10 +204,10 @@ class Customer:
         if isinstance(drink, Recipe):
             for ingredient in drink.r_ingredients:
                 if isinstance(ingredient, self.fav_spirit):
-                    logger.log("    50 points from favorite spirit")
+                    logger.log("    [dimmed]50 points from favorite spirit")
                     points += 50
+                    spirit = self.fav_spirit().format_type()
                     if drinking and not self.is_revealed(spirit):
-                        spirit = self.fav_spirit().format_type()
                         self.say(game_time,
                                  random.choice([f"{spirit} is calling my name!",
                                                 f"{spirit} cocktails are the best!",
@@ -220,7 +220,7 @@ class Customer:
                         self.reveal_fav(spirit)
 
                 if ingredient in self.fav_ingreds:
-                    logger.log(f"   80 points from favorite ingredient {ingredient.name}")
+                    logger.log(f"   [dimmed]80 points from favorite ingredient {ingredient.name}")
                     points += 80
                     if drinking and not self.is_revealed(ingredient):
                         self.reveal_fav(ingredient)
