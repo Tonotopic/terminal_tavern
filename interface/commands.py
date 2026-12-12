@@ -10,6 +10,7 @@ from display.rich_console import console
 from interface import ui
 from recipe import Recipe
 from utility import utils, logger
+# TODO: escape character in prompt response causes crash
 
 persistent_commands = {"shop", "menu"}
 help_panels = {

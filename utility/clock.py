@@ -2,6 +2,7 @@ import time
 
 from rich.panel import Panel
 
+import calendar
 from display.live_display import draw_live
 
 global game_mins_per_sec
@@ -40,6 +41,11 @@ def run_clock(bar, start_game_mins, clock_panel, layout):
             clock_panel.renderable = (f"{bar.bar_stats.day_of_week()}, "
                                       f"{bar.bar_stats.day_of_season} {bar.bar_stats.season.name.capitalize()}  "
                                       f"{clock_hours:02}:{clock_minutes:02}")
+            for holiday in calendar.CALENDAR_EVENTS:
+                if calendar.is_active(holiday, bar.bar_stats.season, bar.bar_stats.day_of_season) \
+                        and calendar.CALENDAR_EVENTS[holiday]["visible"]:
+                    clock_panel.renderable += f"  ({holiday}!)"
+                    break
             live.update(layout, refresh=False)
 
             if clock_hours == 2:
