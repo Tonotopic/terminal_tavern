@@ -17,14 +17,67 @@ SEASONAL_TASTES = {
 }
 SEASONAL_TASTE_MULTIPLIER = 5
 
-CALENDAR_EVENTS = [
-    {},
-    {}
-]
+CALENDAR_EVENTS = {
+    "St. Patrick's Day": {
+        "visible": True,
+        "start": (1, 17),
+        "end": (1, 17),
+        },
+    "Cinco De Mayo": {
+        "visible": True,
+        "start": (2, 5),
+        "end": (2, 5),
+        },
+    "Pride": {
+        "visible": True,
+        "start": (2, 14),
+        "end": (2, 14),
+    },
+    "Oktoberfest season": {
+        "visible": False,
+        "start": (3, 1),
+        "end": (3, 28),
+    },
+    "Oktoberfest": {
+        "visible": True,
+        "start": (3, 11),
+        "end": (3, 13)
+    },
+    "Pumpkin season": {
+        "visible": False,
+        "start": (3, 10),
+        "end": (3, 28),
+    },
+    "Halloween": {
+        "visible": True,
+        "start": (3, 15),
+        "end": (3, 15),
+    },
+    "Thanksgiving": {
+        "visible": True,
+        "start": (3, 24),
+        "end":  (3, 27),
+    },
+    "Holiday season": {
+        "visible": False,
+        "start": (4, 15),
+        "end": (4, 28),
+    },
+    "Christmas": {
+        "visible": True,
+        "start": (4, 25),
+        "end": (4, 25),
+    },
+    "New Year's Eve": {
+        "visible": True,
+        "start": (4, 28),
+        "end": (4, 28),
+    },
+}
 
-def is_active(event, season, day):
+def is_active(event:str, season:Season, day:int) -> bool:
     today = (season.value, day)
-    start, end = event["start"], event["end"]
+    start, end = CALENDAR_EVENTS[event]["start"], CALENDAR_EVENTS[event]["end"]
     if start <= end:
         return start <= today <= end
     return today >= start or today <= end
